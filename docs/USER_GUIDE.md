@@ -26,7 +26,7 @@
 
 The Dashboard is your command centre. It provides an at-a-glance view of your entire rental operation.
 
-![Dashboard](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_dashboard_1774033187397.png)
+![Dashboard](./images/dashboard.png)
 
 ### What you see
 
@@ -56,7 +56,7 @@ The Dashboard is your command centre. It provides an at-a-glance view of your en
 
 The heart of your inventory — every tool, component, and pre-built kit lives here.
 
-![Master Items](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_items_1774033193636.png)
+![Master Items](./images/items.png)
 
 ### Business Scenario
 
@@ -102,7 +102,7 @@ Your company rents out **industrial bolting and tensioning equipment** to oil & 
 
 Define how much you charge per tool, per time period.
 
-![Rental Rates](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_rates_1774033262617.png)
+![Rental Rates](./images/rates.png)
 
 ### Business Scenario
 
@@ -137,7 +137,7 @@ Each item in your fleet has a **tiered rental rate** structure:
 
 A **Job** represents a client contract — the project where your equipment will be deployed.
 
-![Jobs](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_jobs_1774033196753.png)
+![Jobs](./images/jobs.png)
 
 ### Business Scenario
 
@@ -182,7 +182,7 @@ A Job is the central entity. Every request, issuance, daily log, damage report, 
 
 When a job needs tools, a **field supervisor or engineer submits an Equipment Request**.
 
-![Equipment Requests](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_requests_1774033209957.png)
+![Equipment Requests](./images/requests.png)
 
 ### Business Scenario
 
@@ -219,7 +219,7 @@ When a job needs tools, a **field supervisor or engineer submits an Equipment Re
 
 Supervisors or managers review and act on pending equipment requests.
 
-![Approvals](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_approvals_1774033213222.png)
+![Approvals](./images/approvals.png)
 
 ### Business Scenario
 
@@ -252,7 +252,7 @@ Before approving, the system calculates the **estimated rental cost** based on:
 
 Once approved, equipment is formally **issued** to a job.
 
-![Issued Equipment](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_issued_1774033216440.png)
+![Issued Equipment](./images/issued.png)
 
 ### Business Scenario
 
@@ -296,7 +296,7 @@ When tools come back from site, click **Return** to:
 
 Track **who has which tool, every single day** — the field-level accountability layer.
 
-![Daily Tool Log](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_dailylog_1774033230767.png)
+![Daily Tool Log](./images/dailylog.png)
 
 ### Business Scenario
 
@@ -333,7 +333,7 @@ On a large turnaround with 50+ tools on site, you need to know:
 
 Manage the workforce that operates your equipment.
 
-![Crew Management](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_people_1774033259248.png)
+![Crew Management](./images/people.png)
 
 ### Business Scenario
 
@@ -371,7 +371,7 @@ Your company employs bolting technicians, supervisors, engineers, and inspectors
 
 Model the real-world physical layout of your client's facility, down to individual process units.
 
-![Customer Sites](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_sites_1774033233541.png)
+![Customer Sites](./images/sites.png)
 
 ### Business Scenario
 
@@ -426,7 +426,7 @@ Areas represent major sections of the facility.
 
 When equipment comes back damaged, ToolTrack manages the complete **damage assessment and disposition workflow**.
 
-![Damage Reports](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_damage_1774033236780.png)
+![Damage Reports](./images/damage.png)
 
 ### Business Scenario
 
@@ -475,7 +475,7 @@ graph LR
 
 A dedicated interface for managers to review and approve damage disposition decisions.
 
-![Manager Approvals](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_manager_approvals_1774033240170.png)
+![Manager Approvals](./images/manager_approvals.png)
 
 ### Business Scenario
 
@@ -507,7 +507,7 @@ The manager sees:
 
 Aggregate financial view showing **total rental costs per job**.
 
-![Job Cost Report](file:///C:/Users/skvig/.gemini/antigravity/brain/ef5c3840-8b55-48f9-b31d-1ed2886d22da/doc_reports_1774033256060.png)
+![Job Cost Report](./images/reports.png)
 
 ### Business Scenario
 
