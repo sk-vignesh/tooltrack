@@ -7,7 +7,7 @@ import {
   LayoutDashboard, Package, DollarSign, Briefcase,
   ClipboardList, CheckSquare, Truck, FileBarChart,
   ChevronLeft, ChevronRight, Wrench, Users, Building2, CalendarClock,
-  ShieldAlert, ShieldCheck,
+  ShieldAlert, ShieldCheck, HelpCircle,
 } from 'lucide-react';
 
 const navSections = [
@@ -57,6 +57,12 @@ const navSections = [
     title: 'People',
     items: [
       { href: '/people', label: 'Crew Management', icon: Users },
+    ],
+  },
+  {
+    title: 'Support',
+    items: [
+      { href: '/help', label: 'Help & Guide', icon: HelpCircle },
     ],
   },
 ];
