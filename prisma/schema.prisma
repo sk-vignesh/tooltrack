@@ -1,0 +1,286 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+// ============================================================
+// Master Items + Assemblies
+// ============================================================
+
+model Item {
+  id              String   @id @default(cuid())
+  name            String
+  category        String
+  model           String
+  manufacturer    String
+  serialNumber    String
+  description     String
+  status          String   @default("Available")
+  quantityInStock Int      @default(1)
+  isAssembly      Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  // Assembly: this item contains these components
+  components      ItemComponent[] @relation("AssemblyComponents")
+  // This item is used as a component in these assemblies
+  usedIn          ItemComponent[] @relation("ComponentItem")
+
+  rentalRates     RentalRate[]
+  issuedEquipment IssuedEquipment[]
+  dailyLogs       DailyToolLog[]
+  damageReports   DamageReport[]
+
+  @@map("items")
+}
+
+model ItemComponent {
+  id         String @id @default(cuid())
+  assemblyId String
+  itemId     String
+  quantity   Int    @default(1)
+
+  assembly   Item   @relation("AssemblyComponents", fields: [assemblyId], references: [id], onDelete: Cascade)
+  item       Item   @relation("ComponentItem", fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([assemblyId, itemId])
+  @@map("item_components")
+}
+
+// ============================================================
+// Rental Rates
+// ============================================================
+
+model RentalRate {
+  id        String   @id @default(cuid())
+  itemId    String
+  dailyRate Float
+  weeklyRate Float
+  monthlyRate Float
+  currency  String   @default("USD")
+  effectiveDate String
+  createdAt DateTime @default(now())
+
+  item      Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@map("rental_rates")
+}
+
+// ============================================================
+// Jobs
+// ============================================================
+
+model Job {
+  id          String   @id @default(cuid())
+  jobNumber   String   @unique
+  name        String
+  client      String
+  location    String
+  startDate   String
+  endDate     String
+  status      String   @default("Active")
+  description String   @default("")
+  createdAt   DateTime @default(now())
+
+  requests    EquipmentRequest[]
+  issuedEquipment IssuedEquipment[]
+  dailyLogs   DailyToolLog[]
+  damageReports DamageReport[]
+
+  @@map("jobs")
+}
+
+// ============================================================
+// Equipment Requests
+// ============================================================
+
+model EquipmentRequest {
+  id            String   @id @default(cuid())
+  jobId         String
+  itemId        String
+  quantity      Int
+  requestedBy   String
+  requestDate   String
+  neededBy      String
+  justification String   @default("")
+  status        String   @default("Pending")
+  approvedBy    String?
+  approvalDate  String?
+  approvalNotes String?
+  createdAt     DateTime @default(now())
+
+  job           Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@map("equipment_requests")
+}
+
+// ============================================================
+// Issued Equipment
+// ============================================================
+
+model IssuedEquipment {
+  id                 String   @id @default(cuid())
+  requestId          String
+  itemId             String
+  jobId              String
+  quantity           Int
+  issuedDate         String
+  expectedReturnDate String
+  actualReturnDate   String?
+  dailyRate          Float
+  totalCost          Float
+  status             String   @default("Issued")
+  createdAt          DateTime @default(now())
+
+  item               Item     @relation(fields: [itemId], references: [id])
+  job                Job      @relation(fields: [jobId], references: [id])
+  dailyLogs          DailyToolLog[]
+  damageReports      DamageReport[]
+
+  @@map("issued_equipment")
+}
+
+// ============================================================
+// People
+// ============================================================
+
+model Person {
+  id         String   @id @default(cuid())
+  name       String
+  role       String
+  department String
+  email      String
+  phone      String
+  status     String   @default("Active")
+  createdAt  DateTime @default(now())
+
+  dailyLogs  DailyToolLog[]
+
+  @@map("people")
+}
+
+// ============================================================
+// Customer Sites Hierarchy
+// ============================================================
+
+model CustomerSite {
+  id       String   @id @default(cuid())
+  name     String
+  type     String
+  location String
+  jobId    String
+  status   String   @default("Active")
+  createdAt DateTime @default(now())
+
+  areas    SiteArea[]
+
+  @@map("customer_sites")
+}
+
+model SiteArea {
+  id     String   @id @default(cuid())
+  siteId String
+  name   String
+  type   String
+  createdAt DateTime @default(now())
+
+  site   CustomerSite @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  units  SiteUnit[]
+
+  @@map("site_areas")
+}
+
+model SiteUnit {
+  id             String   @id @default(cuid())
+  areaId         String
+  name           String
+  type           String
+  valveCount     Int      @default(0)
+  flangeCount    Int      @default(0)
+  boltSpec       String   @default("")
+  pressureRating String   @default("")
+  pipelineCount  Int      @default(0)
+  createdAt      DateTime @default(now())
+
+  area           SiteArea @relation(fields: [areaId], references: [id], onDelete: Cascade)
+  equipment      UnitEquipment[]
+  dailyLogs      DailyToolLog[]
+
+  @@map("site_units")
+}
+
+model UnitEquipment {
+  id        String   @id @default(cuid())
+  unitId    String
+  name      String
+  type      String
+  size      String   @default("")
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+
+  unit      SiteUnit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  @@map("unit_equipment")
+}
+
+// ============================================================
+// Daily Tool Log
+// ============================================================
+
+model DailyToolLog {
+  id                 String   @id @default(cuid())
+  issuedEquipmentId  String
+  jobId              String
+  itemId             String
+  date               String
+  time               String
+  personId           String
+  siteUnitId         String   @default("")
+  action             String
+  notes              String   @default("")
+  createdAt          DateTime @default(now())
+
+  issuedEquipment    IssuedEquipment @relation(fields: [issuedEquipmentId], references: [id])
+  job                Job             @relation(fields: [jobId], references: [id])
+  item               Item            @relation(fields: [itemId], references: [id])
+  person             Person          @relation(fields: [personId], references: [id])
+  siteUnit           SiteUnit?       @relation(fields: [siteUnitId], references: [id])
+
+  @@map("daily_tool_logs")
+}
+
+// ============================================================
+// Damage Reports (with embedded approval + repair order)
+// ============================================================
+
+model DamageReport {
+  id                  String   @id @default(cuid())
+  issuedEquipmentId   String
+  itemId              String
+  jobId               String
+  reportedBy          String
+  reportDate          String
+  description         String
+  severity            String
+  recommendation      String   @default("Pending")
+  assessedBy          String?
+  assessmentDate      String?
+  assessmentNotes     String?
+  estimatedRepairCost Float?
+  scrapValue          Float?
+  // Manager approval as JSON
+  managerApproval     Json?
+  // Repair order as JSON
+  repairOrder         Json?
+  dispositionNotes    String?
+  status              String   @default("Reported")
+  createdAt           DateTime @default(now())
+
+  issuedEquipment     IssuedEquipment @relation(fields: [issuedEquipmentId], references: [id])
+  item                Item            @relation(fields: [itemId], references: [id])
+  job                 Job             @relation(fields: [jobId], references: [id])
+
+  @@map("damage_reports")
+}
